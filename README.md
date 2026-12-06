@@ -2,7 +2,7 @@
 BenOS Genesis is a high-performance, browser-based OS for productivity and creation running in any modern browser. Built on HTML, CSS, and JavaScript, BenOS Genesis offers an intuitive file manager, exclusive music on BenMusic, an HTML editor with live preview in the BenStudio app, and amazing customization in Settings. Here is a list of the apps pre-installed on BenOS Genesis:
 | App | Function |
 |-----|----------|
-| BenAI | The on-device AI assistant (with Open Chat download available) that helps you with everyday tasks and knowhow |
+| BenAI | The on-device AI assistant, powered by Liquid AI's LFM models (Lite: LFM2.5-230M, Essential: LFM2.5-1.2B-Instruct, Pro: LFM2.5-1.2B-Thinking, Ultra: LFM3-1.7B). It does things in BenOS with tool calls, and Pro and Ultra have an Agent Mode for multi-step tasks |
 | BenWeather | Real-time weather for your current or approximate location, in a clean dashboard integrated right into BenOS. |
 | BenMusic | Ad-free, offline music - no subscription required! The library of available music is always expanding, and you can request new music to be added by contacting us (see Contact section). |
 | Files | Your secure personal and workspace file viewer. The Files app gives ultimate transparency, truly showing you what is taking up storage on your BenOS device. |
