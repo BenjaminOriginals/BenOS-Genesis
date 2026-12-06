@@ -24,23 +24,23 @@ Is is better or worse? No, it is just the same. All of your data is saved and is
 ## Screenshots
 | Sign in Screen | Desktop | 
 | -------------- | ------- |
-| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 49 48 PM" src="https://github.com/user-attachments/assets/4701b92b-3fb7-4572-a8eb-3ee76e007d65" /> | <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 50 23 PM" src="https://github.com/user-attachments/assets/a9a0526a-3275-423e-b097-e9e3b5e5a139" /> |
+| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 49 48 PM" src="https://github.com/user-attachments/assets/4701b92b-3fb7-4572-a8eb-3ee76e007d65" /> | <img width="1440" height="812" alt="Screenshot 2026-12-03 at 7 48 09 AM" src="https://github.com/user-attachments/assets/4b4c7178-39af-42c6-94ea-2b264d39c6b6" /> |
 
 | Lock Screen | Desktop (Dark Mode) |
 | ----------- | ------------------- |
-| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 52 32 PM" src="https://github.com/user-attachments/assets/60a44b9c-8487-4bb1-bb91-5c41ae3e8be0" /> | <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 53 09 PM" src="https://github.com/user-attachments/assets/d2a7347f-db11-446b-9794-c716979365c4" /> |
+| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 52 32 PM" src="https://github.com/user-attachments/assets/60a44b9c-8487-4bb1-bb91-5c41ae3e8be0" /> | <img width="1440" height="812" alt="Screenshot 2026-12-03 at 8 55 24 AM" src="https://github.com/user-attachments/assets/8cb2ac54-19c4-4cd7-b364-fb77a81e6d7b" /> |
 
 | BenMusic | BenAI |
 | -------- | ----- |
-| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 54 14 PM" src="https://github.com/user-attachments/assets/9ef6584d-8f6a-4ef9-b57c-e0df8f1290e0" /> | <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 55 16 PM" src="https://github.com/user-attachments/assets/6449541a-22d6-4f90-bde7-840de4a68026" /> |
+| <img width="1440" height="812" alt="Screenshot 2026-12-03 at 8 56 25 AM" src="https://github.com/user-attachments/assets/998f9ad9-d143-4bd3-82ee-3f222c90384f" /> | <img width="1440" height="812" alt="Screenshot 2026-12-03 at 9 01 06 AM" src="https://github.com/user-attachments/assets/495167ed-6ce3-4991-9afb-986c1a7edcd7" /> |
 
 | BenWeather | BenBrowser |
 | ---------- | ---------- |
-| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 59 01 PM" src="https://github.com/user-attachments/assets/b4c2912b-ee26-4c85-95b2-526baac0f494" /> | <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 59 30 PM" src="https://github.com/user-attachments/assets/1f79a4e3-620f-4474-9814-bad51c8c87c2" /> |
+| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 2 59 01 PM" src="https://github.com/user-attachments/assets/b4c2912b-ee26-4c85-95b2-526baac0f494" /> | <img width="1440" height="812" alt="Screenshot 2026-12-03 at 9 02 58 AM" src="https://github.com/user-attachments/assets/50f47851-29be-4724-bea2-49f84849534b" /> |
 
-| Calculator, BenViewer, and Terminal | BenCam |
+| Files, BenViewer, and Terminal | Calculator |
 | ----------------------------------- | ------ |
-| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 3 12 55 PM" src="https://github.com/user-attachments/assets/be2a7e99-c34c-4e24-ab8e-83bba9673315" /> | <img width="1440" height="812" alt="Screenshot 2026-11-10 at 3 02 16 PM" src="https://github.com/user-attachments/assets/80175c39-d675-45dc-b7d2-93735279d515" /> |
+| <img width="1440" height="812" alt="Screenshot 2026-12-03 at 9 08 18 AM" src="https://github.com/user-attachments/assets/9a816f18-1409-4336-b5ea-1f83c116448d" /> | <img width="1440" height="812" alt="Screenshot 2026-12-03 at 9 04 29 AM" src="https://github.com/user-attachments/assets/104a999a-007a-430f-82e5-5a82acfe0247" /> |
 
 | Clock | Files |
 | ---------- | ---------- |
@@ -48,11 +48,11 @@ Is is better or worse? No, it is just the same. All of your data is saved and is
 
 | BenHealth | Settings |
 | --------- | -------- |
-| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 3 05 36 PM" src="https://github.com/user-attachments/assets/fe79acbb-7922-4d99-9166-8de6fd13d1ed" /> | <img width="1440" height="812" alt="Screenshot 2026-11-10 at 3 25 20 PM" src="https://github.com/user-attachments/assets/89762f7e-41b6-4bc5-887e-88583cd05678" /> |
+| <img width="1440" height="812" alt="Screenshot 2026-12-03 at 9 33 31 AM" src="https://github.com/user-attachments/assets/5d68a196-a9bd-42d6-9139-05e359a0a828" /> | <img width="1440" height="812" alt="Screenshot 2026-11-10 at 3 25 20 PM" src="https://github.com/user-attachments/assets/89762f7e-41b6-4bc5-887e-88583cd05678" /> |
 
 | Help | BenStudio |
 | ---- | --------- |
-| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 7 47 23 PM" src="https://github.com/user-attachments/assets/2c2a317f-0a6f-4997-ba83-630572e0686f" /> | <img width="1440" height="812" alt="Screenshot 2026-11-10 at 7 47 46 PM" src="https://github.com/user-attachments/assets/41695fa7-525e-4840-a404-ac865f277fdd" /> |
+| <img width="1440" height="812" alt="Screenshot 2026-11-10 at 7 47 23 PM" src="https://github.com/user-attachments/assets/2c2a317f-0a6f-4997-ba83-630572e0686f" /> | <img width="1440" height="812" alt="Screenshot 2026-12-03 at 9 33 10 AM" src="https://github.com/user-attachments/assets/f858f967-5d16-405a-aaff-75b8e05ab8cc" /> |
 
 ## For Businesses
 In BenOS Genesis, you can enable Demo Mode to show off devices with an ultra-high-performance, lightweight OS. You can present it on any device, to anyone! The best part is, BenOS Genesis has BenOS Connect fused into the software, so no matter what users try to do, they cannot mess with your own BenOS Genesis stuff, only the stuff that needs to be shown off. All you have to do is create an account to host the demo and follow these steps:
