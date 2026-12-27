@@ -17,22 +17,7 @@
     }
   </script>
   <link rel="icon" type="image/x-icon" href="https://yt3.googleusercontent.com/-znaq5oM9pnqWOLOXj4ATespUfmaGw9sYsVrwssVLpFrqg-Eo66obj-9C0rhAdPYhPDp3xFF=s160-c-k-c0x00ffffff-no-rj">
-<!-- Google Analytics counts visits. Settings → Privacy & Security turns it off. -->
-<script>
-  let benosNoStats=false;
-  try{ benosNoStats=localStorage.getItem('benos_no_stats')==='1'; }catch(e){}
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){dataLayer.push(arguments);}
-  if(benosNoStats) window['ga-disable-G-F7Z96JXJCB']=true;
-  else{
-    const script=document.createElement('script');
-    script.async=true;
-    script.src='https://www.googletagmanager.com/gtag/js?id=G-F7Z96JXJCB';
-    document.head.appendChild(script);
-    gtag('js', new Date());
-    gtag('config', 'G-F7Z96JXJCB');
-  }
-</script>
+<!-- Counting visits (Google Analytics) starts in runBoot, only where it's allowed: BenOSVisits in genesis-common.js -->
 <!-- Added to a phone's Home Screen, BenOS opens full screen, without the browser around it -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10593,8 +10578,8 @@ body.min-ui.benos-theme .window .titlebar .title { font-family: var(--font-title
 <script>
 "use strict";
 const BENOS_NAME = "BenOS Genesis";      // the product name (BenOS HTML was 1.x; Genesis is BenOS for 2.x.)
-const BENOS_VERSION_DESKTOP = "4.0";     // BenOS Genesis Desktop
-const BENOS_VERSION_MOBILE = "4.0";      // BenOS Genesis Mobile (the phone version is numbered on its own)
+const BENOS_VERSION_DESKTOP = "3.5";     // BenOS Genesis Desktop
+const BENOS_VERSION_MOBILE = "3.5";      // BenOS Genesis Mobile (the phone version is numbered on its own)
 const BENOS_VERSION = BENOS_VERSION_DESKTOP;   // (older code: the desktop's; BENOS.version is this device's)
 const BENOS_BUILD_DESKTOP = "Genesis Desktop";            // the build number shown on the desktop version
 const BENOS_BUILD_MOBILE = "Genesis Mobile";             // the build number shown on the phone version
@@ -12370,6 +12355,14 @@ function iconHTML(node,size){
 /* Another website could load BenOS invisibly in a frame and trick clicks onto it (a factory reset, a password
    change…). BenOS only runs as its own page, or framed by a page from its own address. */
 function benosFramedElsewhere(){ try{ if(window.top===window.self) return false; return window.top.location.origin!==location.origin; }catch(e){ return true; } }
+/* where the cookie question can show right now: on the desktop or the Home Screen, never over setup (the first tour),
+   the lock screen, a call or a Demo */
+function visitsCardHost(){
+  if(!BENOS.booted||BENOS.locked||BENOS.demoMode||HC_TOUR||BP.call) return null;
+  if(FS.getMeta('helpTourDue',false)&&!FS.getMeta('helpTourDone',false)) return null;
+  if(!BENOS.phone) return $('#desktop');
+  return PH.on&&document.body.dataset.ph==='home'&&!PH.drawerOpen&&!PH.pan&&!PH.rec?PH.home:null;
+}
 async function runBoot(){
   if(benosFramedElsewhere()){
     document.body.innerHTML='<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:15px -apple-system,system-ui,sans-serif;background:#0d0f14;color:#e9ecf2;text-align:center;padding:24px"><b style="font-size:18px">BenOS can’t run inside another page</b><span style="color:#9aa1ae">For your security, open it in its own tab.</span><a href="'+esc(location.href)+'" target="_blank" rel="noopener" style="color:#7fb0ff">Open BenOS</a></div>';
@@ -12391,6 +12384,7 @@ async function runBoot(){
   }catch(e){
     return benFatal('File system failed to initialize: '+(e.message||e));
   }
+  BenOSVisits.start({demo:!!demoBootAccount(),place:visitsCardHost});
   // Download BenOS system files (metadata) from the GitHub repository. The
   // boot progress bar reflects real download progress; falls back to a
   // simulated bar when the repo/network is unavailable so BenOS always boots.
@@ -13020,7 +13014,7 @@ function demoAppBlocked(name){
 }
 function applyDemoModeState(){
   const was=!!BENOS.demoMode, on=isDemoModeActive();
-  BENOS.demoMode=on;
+  BENOS.demoMode=on; BenOSVisits.demo(on);
   if(document.body) document.body.classList.toggle('demo-mode', on);
   if(on!==was) demoSwitched(on);
   if(FS.scope){ const ds=FS.getMeta('demoSession',null);
@@ -41116,8 +41110,8 @@ const HC_DOCS=[
    md:'A **BenID** is an email-and-password account for BenOS. Sign in with it and your **settings, Home screen, wallpapers and app preferences** follow you to any BenOS. **Your files stay on each device.**\n\nA verified BenID also gives you:\n- **2× BenAI messages** (BenAI Spark)\n- **Find My Devices:** ring or lock your other devices\n- **Universal Clipboard** between your devices\n- **A BenPhone number:** free calls and video calls with anyone on BenOS\n- **Holo wallpapers**\n\nNew BenIDs confirm their email with a 6-digit code. Keep the **recovery key** you’re given somewhere safe: it’s how you reset a forgotten password.',
    steps:['Open **Settings** and click your name at the top of the sidebar.','Choose **Create a BenID**, or **Sign In with BenID** if you already have one.'],go:['settings','Account'],k:'benid account sign in email cloud sync settings follow recovery key spark find my devices universal clipboard holo verify'},
   {id:'privacy',cat:'account',ic:'eye',t:'Your privacy in BenOS',sum:'What’s kept where, and what leaves your device.',
-   md:'- **Your files** are kept in this browser on this device, inside your account. Other accounts on this BenOS can’t open them.\n- **BenAI** runs on your device and keeps your chats here. For live info (weather, Wikipedia, exchange rates) it asks those public services directly.\n- **Apps you install** run in a sealed space: they can’t reach BenOS, your files or other apps.\n- **With a BenID**, your settings and preferences are kept on BenOS’s servers so they can follow you. Your files aren’t.\n- **Visits** are counted with Google Analytics, which never sees your files, chats or passwords. Turn it off in **Settings → Privacy & Security**.\n\nChoose what BenOS can use in **Settings → Privacy & Security**.',
-   go:['settings','Privacy'],k:'privacy private data security safe where stored tracking servers cloud upload my files secure apps sandbox analytics google statistics'},
+   md:'- **Your files** are kept in this browser on this device, inside your account. Other accounts on this BenOS can’t open them.\n- **BenAI** runs on your device and keeps your chats here. For live info (weather, Wikipedia, exchange rates) it asks those public services directly.\n- **Apps you install** run in a sealed space: they can’t reach BenOS, your files or other apps.\n- **With a BenID**, your settings and preferences are kept on BenOS’s servers so they can follow you. Your files aren’t.\n- **Visits** to the web version are counted with Google Analytics, which never sees your files, chats or passwords. In the EU, the EEA, the UK and Switzerland, BenOS asks first: unless you allow it, Google Analytics isn’t loaded and sets no cookies. Your answer stays on this device, and BenOS asks again after a year. Change it any time with **Count my visits** in **Settings → Privacy & Security**. Downloaded copies of BenOS never count visits.\n\nChoose what BenOS can use in **Settings → Privacy & Security**.',
+   go:['settings','Privacy'],k:'privacy private data security safe where stored tracking servers cloud upload my files secure apps sandbox analytics google statistics cookies consent banner'},
   {id:'phone-basics',cat:'phone',ic:'phone',t:'Using BenOS on a phone',sum:'Notifications, Quick settings, and getting around.',
    md:'On a phone, BenOS opens its phone version: a Home screen, and apps that fill the screen.\n\n- **Swipe down from the top left** for notifications, or **from the top right** for Quick settings. Swipe sideways to switch between them.\n- **Getting around:** use the buttons at the bottom, or switch to swipe gestures in **Settings → Home Screen → Navigation**. With gestures, swipe up for Home, swipe up and hold for Recents, and swipe sideways along the bar to switch apps.\n- **Hold the Home button** to ask BenAI.',
    go:['settings','HomeScreen'],k:'phone mobile gestures swipe navigation buttons home recents back quick settings notifications android iphone'},
@@ -50165,10 +50159,13 @@ function buildSettingsApp(win){
       const name={phone:'Mobile',desktop:'Desktop',watch:'Watch'}[f];
       showDialog({icon:f==='watch'?'⌚':'📱',title:'Use BenOS Genesis '+name+'?',body:'BenOS will reopen in the '+name+' layout. Your apps will close and your saved files and settings will be kept.',buttons:[{label:'Cancel'},{label:'Switch',primary:true,onClick:()=>benosSetForm(f)}]}); }));
   }
-  /* counting visits (Google Analytics, in the page's head). It loads before anyone signs in, so this is one switch for the
-     whole browser, not a setting of each account */
-  function statsOn(){ try{ return localStorage.getItem('benos_no_stats')!=='1'; }catch(e){ return !window['ga-disable-G-F7Z96JXJCB']; } }
-  function setStats(v){ try{ if(v) localStorage.removeItem('benos_no_stats'); else localStorage.setItem('benos_no_stats','1'); window['ga-disable-G-F7Z96JXJCB']=!v; }catch(e){} }
+  /* counting visits: BenOSVisits (genesis-common.js). It starts before anyone signs in, so this is one switch for the whole
+     browser, not a setting of each account */
+  function statsText(){
+    if(!BenOSVisits.live) return 'Visits aren’t counted in this copy of BenOS. Google Analytics only runs on the web version, at mybenos.benjaminoriginals.com.';
+    return (BenOSVisits.asks()?'If you allow it, BenOS uses Google Analytics to count visits. It never sees your files, chats or passwords. Turning this off deletes its cookies.'
+      :'BenOS uses Google Analytics to count visits. It never sees your files, chats or passwords.')+' This applies to everyone who uses BenOS in this browser.';
+  }
   /* ===== the newer pages: grouped rows, each with an icon, a title, a short note and a control =====
      Rows are data (SXP below), so the same list builds the page, wires its controls and feeds Settings search. */
   const SXI={ cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
@@ -50325,9 +50322,11 @@ function buildSettingsApp(win){
           html:()=>'<button class="tbtn" id="sx-bbclear"'+(BBData.histCount()||BBData.searchCount()?'':' disabled')+'>Clear</button>',wire:r=>{ $('#sx-bbclear',r).onclick=win.guard(()=>{ BBData.clearHistory(); renderBody(); notify('History cleared','BenBrowser’s history and recent searches are gone.',storeTile('globe',['#4aa8ff','#1f6fe5']),{app:'browser'}); }); }},
         {id:'aiset',t:'BenAI privacy',d:()=>'BenAI runs on this device and never sends your chats anywhere.'+(BENAI_GATE.server().on?' BenAI’s server counts how many messages this device uses, never what they say.':'')+' Manage or delete them in BenAI Settings.',ic:'ai',c:C.green,
           html:()=>benaiEnabled()?'<button class="tbtn" id="sx-aiset">Open</button>':'',wire:r=>{ const b=$('#sx-aiset',r); if(b) b.onclick=win.guard(()=>{ const w=launchSystemApp('ai'); setTimeout(()=>{ try{ w&&w.api&&w.api.settings(); }catch(e){} },400); }); }},
-        {id:'stats',t:'Count my visits',d:'BenOS uses Google Analytics to count visits. It never sees your files, chats or passwords. This applies to everyone who uses BenOS in this browser.',ic:'globe',c:C.blue,search:'tracking statistics',
-          html:()=>'<label class="switch"><input type="checkbox" id="sx-stats-in" aria-label="Count my visits"'+(statsOn()?' checked':'')+'><span class="slider"></span></label>',
-          wire:r=>{ const i=$('#sx-stats-in',r); i.onchange=win.guard(()=>{ setStats(i.checked); i.checked=statsOn(); }); }}]}
+        {id:'stats',t:'Count my visits',d:statsText,ic:'globe',c:C.blue,search:'google analytics tracking statistics cookies consent',
+          html:()=>BenOSVisits.live?'<label class="switch"><input type="checkbox" id="sx-stats-in" aria-label="Count my visits"'+(BenOSVisits.on()?' checked':'')+'><span class="slider"></span></label>':'',
+          wire:r=>{ const i=$('#sx-stats-in',r); if(!i) return;
+            const sync=()=>{ if(!i.isConnected){ removeEventListener('benos-visits',sync); return; } i.checked=BenOSVisits.on(); r.querySelector('small').textContent=statsText(); };       // (answered on the desktop, or in another tab)
+            addEventListener('benos-visits',sync); i.onchange=win.guard(()=>{ BenOSVisits.set(i.checked); i.checked=BenOSVisits.on(); }); }}]}
     ],
   };
   const me=()=>getUsers().find(u=>u.name===BENOS.user)||getCurrentUser()||{};
@@ -61155,7 +61154,7 @@ async function doFactoryReset(){
   try{
     resetBenOSRuntimeDefaults();
     try{ window.localStorage.setItem('benos_reset','1'); }catch(e){}
-    try{ window.localStorage.removeItem('benos_fs'); window.localStorage.removeItem('benos_meta'); }catch(e){}
+    try{ window.localStorage.removeItem('benos_fs'); window.localStorage.removeItem('benos_meta'); window.localStorage.removeItem('benos_consent'); }catch(e){}   // (whoever uses BenOS next is asked about cookies themselves)
     try{ Object.keys(window.localStorage).filter(k=>k.indexOf('benos_bb_')===0).forEach(k=>window.localStorage.removeItem(k)); }catch(e){}   // every account's BenBrowser data
     try{ DB.mem.fs.clear(); DB.mem.meta.clear(); }catch(e){}
     try{ FS.nodes.clear(); FS.meta.clear(); FS.all.clear(); FS.allMeta.clear(); }catch(e){}
